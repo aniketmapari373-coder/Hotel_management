@@ -1,0 +1,23 @@
+{
+  "name": "hotel-management-system",
+  "version": "2.0.0",
+  "description": "Grand Palace Hotel Management System — DBMS College Project",
+  "main": "server/server.js",
+  "scripts": {
+    "start": "node server/server.js",
+    "dev": "nodemon server/server.js"
+  },
+  "keywords": ["hotel", "dbms", "express", "mysql"],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "cors": "^2.8.6",
+    "dotenv": "^17.4.2",
+    "express": "^4.21.2",
+    "mysql2": "^3.22.2"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.9"
+  }
+}

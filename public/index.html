@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grand Palace | Premium Hotel</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <nav>
+        <div class="logo">Grand Palace</div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#rooms">Rooms</a></li>
+            <li><a href="#contact">Contact</a></li>
+            <li id="nav-auth"><a href="login.html">Login</a></li>
+            <li id="nav-dash" style="display:none"><a href="dashboard.html">Dashboard</a></li>
+        </ul>
+    </nav>
+
+    <header class="hero">
+        <h1>Experience Pure Luxury</h1>
+        <p>A sanctuary of elegance and comfort in the heart of the city.</p>
+        <div style="margin-top:2rem; display:flex; gap:1rem; justify-content:center; flex-wrap:wrap">
+            <a href="#rooms" class="btn">Book Now</a>
+            <a href="#about" class="btn btn-secondary">Learn More</a>
+        </div>
+    </header>
+
+    <!-- ABOUT SECTION -->
+    <section id="about" class="container" style="padding-bottom:2rem">
+        <h2 class="section-title">About Grand Palace</h2>
+        <div class="about-grid">
+            <div class="about-card">
+                <div class="about-icon">🏆</div>
+                <h3>Award Winning</h3>
+                <p>Recognised as the best luxury hotel in the region for 5 consecutive years.</p>
+            </div>
+            <div class="about-card">
+                <div class="about-icon">🍽️</div>
+                <h3>Fine Dining</h3>
+                <p>World-class restaurants featuring cuisines from across the globe.</p>
+            </div>
+            <div class="about-card">
+                <div class="about-icon">💆</div>
+                <h3>Spa & Wellness</h3>
+                <p>Rejuvenate in our state-of-the-art spa and wellness facilities.</p>
+            </div>
+            <div class="about-card">
+                <div class="about-icon">🔒</div>
+                <h3>Safe & Secure</h3>
+                <p>24/7 security and surveillance for your peace of mind.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ROOMS SECTION -->
+    <main class="container" id="rooms" style="padding-top:2rem">
+        <h2 class="section-title">Our Exquisite Rooms</h2>
+
+        <!-- Filter Bar -->
+        <div class="filter-bar">
+            <button class="filter-btn active" data-filter="all">All Rooms</button>
+            <button class="filter-btn" data-filter="AC">AC Rooms</button>
+            <button class="filter-btn" data-filter="Non-AC">Non-AC Rooms</button>
+        </div>
+
+        <div class="room-grid" id="room-container">
+            <div class="room-card">
+                <div class="room-img">Loading rooms...</div>
+            </div>
+        </div>
+    </main>
+
+    <!-- BOOKING MODAL -->
+    <div id="booking-modal" class="modal-overlay" style="display:none">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>Book Room <span id="modal-room-no"></span></h3>
+                <button class="modal-close" onclick="closeModal()">✕</button>
+            </div>
+            <div class="modal-body">
+                <p id="modal-room-info" style="color:var(--text-dim); margin-bottom:1.5rem; font-size:0.9rem"></p>
+
+                <div class="form-group">
+                    <label>Room Type</label>
+                    <select id="book-room-type" class="form-select">
+                        <option value="AC">AC</option>
+                        <option value="Non-AC">Non-AC</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Check-in Date</label>
+                    <input type="date" id="book-checkin" required>
+                </div>
+                <div class="form-group">
+                    <label>Number of Days</label>
+                    <input type="number" id="book-days" min="1" max="30" value="1">
+                </div>
+                <div class="form-group">
+                    <label>Payment Mode</label>
+                    <select id="book-payment" class="form-select">
+                        <option value="Cash">Cash</option>
+                        <option value="Card">Card</option>
+                        <option value="UPI">UPI</option>
+                        <option value="Online">Online</option>
+                    </select>
+                </div>
+                <div id="price-preview" class="price-preview" style="display:none">
+                    <span>Estimated Total:</span>
+                    <strong id="price-total">₹0</strong>
+                </div>
+                <button class="btn" style="width:100%; margin-top:1rem" onclick="submitBooking()">Confirm Booking</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- CONTACT SECTION -->
+    <section id="contact" class="container" style="background:var(--card-bg); border-radius:12px; margin:0 5% 4rem">
+        <h2 class="section-title" style="padding-top:3rem">Contact Us</h2>
+        <div class="contact-grid">
+            <div class="contact-item">
+                <div class="contact-icon">📍</div>
+                <h4>Address</h4>
+                <p>123 Luxury Ave, Mumbai, Maharashtra 400001</p>
+            </div>
+            <div class="contact-item">
+                <div class="contact-icon">📞</div>
+                <h4>Phone</h4>
+                <p>022-1234-5678</p>
+            </div>
+            <div class="contact-item">
+                <div class="contact-icon">✉️</div>
+                <h4>Email</h4>
+                <p>info@grandpalace.com</p>
+            </div>
+            <div class="contact-item">
+                <div class="contact-icon">🕐</div>
+                <h4>Front Desk</h4>
+                <p>Open 24 hours, 7 days a week</p>
+            </div>
+        </div>
+        <div style="padding-bottom:3rem"></div>
+    </section>
+
+    <footer style="text-align:center; padding:2rem; color:var(--text-dim); border-top:1px solid rgba(255,255,255,0.08)">
+        <p>&copy; 2026 Grand Palace Hotel Management System. All rights reserved.</p>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

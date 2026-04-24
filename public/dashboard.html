@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | Grand Palace</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <nav>
+        <div class="logo">Grand Palace</div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="index.html#rooms">Book Room</a></li>
+            <li><a href="#" id="logout-btn">Logout</a></li>
+        </ul>
+    </nav>
+
+    <main class="container">
+        <!-- Dashboard Header -->
+        <div class="dash-header">
+            <div>
+                <h1 id="welcome-msg">Welcome</h1>
+                <p id="welcome-sub" style="color:var(--text-dim); margin-top:0.3rem"></p>
+            </div>
+            <div id="role-badge" class="role-badge">USER</div>
+        </div>
+
+        <!-- ============ ADMIN VIEW ============ -->
+        <div id="admin-view" style="display:none">
+
+            <!-- Stats Cards -->
+            <div class="stats-grid" style="margin-bottom:2.5rem">
+                <div class="stat-card">
+                    <div class="stat-icon">👥</div>
+                    <h4>Total Users</h4>
+                    <p id="stat-users">--</p>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">📋</div>
+                    <h4>Total Bookings</h4>
+                    <p id="stat-bookings">--</p>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">🟢</div>
+                    <h4>Active Bookings</h4>
+                    <p id="stat-active">--</p>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">💰</div>
+                    <h4>Total Revenue</h4>
+                    <p id="stat-revenue">₹--</p>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">🛏️</div>
+                    <h4>Available Rooms</h4>
+                    <p id="stat-rooms">--</p>
+                </div>
+            </div>
+
+            <!-- Tabs -->
+            <div class="tab-bar" style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:0.5rem">
+                <div style="display:flex; gap:0.5rem; flex-wrap:wrap">
+                    <button class="tab-btn active" onclick="switchTab('all-bookings', this)">All Bookings</button>
+                    <button class="tab-btn" onclick="switchTab('all-users', this)">All Users</button>
+                    <button class="tab-btn" onclick="switchTab('manage-rooms', this)">Manage Rooms</button>
+                    <button class="tab-btn" onclick="switchTab('reports', this)">Reports</button>
+                    <button class="tab-btn" onclick="switchTab('audit-log', this)">Audit Log</button>
+                </div>
+                <button class="btn btn-sm" style="background:#e67e22; color:#fff; width:auto; white-space:nowrap"
+                        onclick="runAutoComplete(this)" title="Calls AutoCompleteBookings() cursor procedure">
+                    Auto-Complete Overdue
+                </button>
+            </div>
+
+            <!-- Tab: All Bookings -->
+            <div id="tab-all-bookings" class="tab-content">
+                <h2 style="margin-bottom:1.5rem">All Bookings</h2>
+                <div style="overflow-x:auto">
+                    <table id="admin-bookings-table">
+                        <thead>
+                            <tr>
+                                <th>#ID</th>
+                                <th>Guest Name</th>
+                                <th>Room No.</th>
+                                <th>Room Type</th>
+                                <th>Check-In</th>
+                                <th>Days</th>
+                                <th>Payment</th>
+                                <th>Amount</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="admin-bookings-body">
+                            <tr><td colspan="10" style="text-align:center">Loading...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Tab: All Users -->
+            <div id="tab-all-users" class="tab-content" style="display:none">
+                <h2 style="margin-bottom:1.5rem">Registered Users</h2>
+                <div style="overflow-x:auto">
+                    <table id="users-table">
+                        <thead>
+                            <tr>
+                                <th>#ID</th>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Role</th>
+                                <th>Joined</th>
+                            </tr>
+                        </thead>
+                        <tbody id="users-body">
+                            <tr><td colspan="5" style="text-align:center">Loading...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Tab: Manage Rooms -->
+            <div id="tab-manage-rooms" class="tab-content" style="display:none">
+                <h2 style="margin-bottom:1.5rem">Room Availability Management</h2>
+                <div style="overflow-x:auto">
+                    <table id="rooms-table">
+                        <thead>
+                            <tr>
+                                <th>Room No.</th>
+                                <th>Type</th>
+                                <th>Category</th>
+                                <th>Price/Night</th>
+                                <th>Status</th>
+                                <th>Update Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="rooms-body">
+                            <tr><td colspan="6" style="text-align:center">Loading...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Tab: Reports -->
+            <div id="tab-reports" class="tab-content" style="display:none">
+                <h2 style="margin-bottom:1.5rem">Revenue by Room Type <span style="font-size:0.75rem; color:var(--text-dim)">(GROUP BY / HAVING)</span></h2>
+                <div style="overflow-x:auto">
+                    <table id="report-table">
+                        <thead>
+                            <tr>
+                                <th>Room Type</th>
+                                <th>Total Bookings</th>
+                                <th>Total Revenue</th>
+                            </tr>
+                        </thead>
+                        <tbody id="report-body">
+                            <tr><td colspan="3" style="text-align:center">Loading...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <!-- Tab: Audit Log -->
+            <div id="tab-audit-log" class="tab-content" style="display:none">
+                <h2 style="margin-bottom:0.5rem">Audit Log <span style="font-size:0.75rem; color:var(--text-dim); font-weight:normal">(trg_audit_new_guest trigger)</span></h2>
+                <p style="color:var(--text-dim); font-size:0.85rem; margin-bottom:1.5rem">Auto-populated by MySQL trigger whenever a new user registers.</p>
+                <div style="overflow-x:auto">
+                    <table id="audit-table">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Action</th>
+                                <th>Detail</th>
+                                <th>Logged At</th>
+                            </tr>
+                        </thead>
+                        <tbody id="audit-body">
+                            <tr><td colspan="4" style="text-align:center">Loading...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============ USER VIEW ============ -->
+        <div id="user-view" style="display:none">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1.5rem; flex-wrap:wrap; gap:1rem">
+                <h2>My Bookings</h2>
+                <a href="index.html#rooms" class="btn">+ Book a Room</a>
+            </div>
+            <div style="overflow-x:auto">
+                <table id="user-bookings-table">
+                    <thead>
+                        <tr>
+                            <th>#ID</th>
+                            <th>Room No.</th>
+                            <th>Room Type</th>
+                            <th>Check-In</th>
+                            <th>Check-Out</th>
+                            <th>Days</th>
+                            <th>Payment</th>
+                            <th>Total</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="user-bookings-body">
+                        <tr><td colspan="9" style="text-align:center">Loading your bookings...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </main>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

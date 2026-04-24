@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register | Grand Palace</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <nav>
+        <div class="logo"><a href="index.html" style="text-decoration:none;color:inherit">Grand Palace</a></div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="index.html#rooms">Rooms</a></li>
+            <li><a href="login.html">Login</a></li>
+        </ul>
+    </nav>
+
+    <div class="auth-wrapper">
+        <div class="auth-container" style="max-width:480px">
+            <div style="text-align:center; margin-bottom:2rem">
+                <div style="font-size:2.5rem; margin-bottom:0.5rem">✨</div>
+                <h2 style="color:var(--primary)">Join Grand Palace</h2>
+                <p style="color:var(--text-dim); font-size:0.9rem">Create your account to start booking</p>
+            </div>
+
+            <div id="signup-error" class="alert alert-error" style="display:none"></div>
+            <div id="signup-success" class="alert alert-success" style="display:none"></div>
+
+            <form id="signup-form">
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem">
+                    <div class="form-group">
+                        <label>First Name</label>
+                        <input type="text" id="fname" required placeholder="Rahul">
+                    </div>
+                    <div class="form-group">
+                        <label>Last Name</label>
+                        <input type="text" id="lname" required placeholder="Sharma">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" id="email" required placeholder="you@example.com">
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="password" required placeholder="Min. 6 characters">
+                </div>
+                <div class="form-group">
+                    <label>Date of Birth <span style="color:var(--text-dim)">(optional)</span></label>
+                    <input type="date" id="dob">
+                </div>
+                <button type="submit" class="btn" style="width:100%">Create Account</button>
+            </form>
+
+            <p style="text-align:center; margin-top:1.5rem; font-size:0.9rem; color:var(--text-dim)">
+                Already have an account? <a href="login.html" style="color:var(--primary)">Sign in</a>
+            </p>
+        </div>
+    </div>
+    <script src="js/main.js"></script>
+</body>
+</html>
