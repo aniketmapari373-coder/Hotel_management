@@ -22,18 +22,3 @@ Node.js
 Express.js
 Database
 MySQL
-📂 Project Structure
-Hotel_GrandPlace/
-│
-├── public/
-│   ├── index.html
-│   ├── style.css
-│   └── script.js
-│
-├── routes/
-│
-├── server.js
-├── package.json
-└── README.md
-
-Project structure may vary depending on the implementation.
